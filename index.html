@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda El Ahorro - Punto de Venta</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Tienda El Ahorro</h1>
+        <p>Sistema de Punto de Venta - Coronel Brandsen</p>
+    </header>
+
+    <main>
+
+        <!-- SECCION 1: REGISTRO DE PRODUCTOS -->
+        <section id="seccion-registro">
+            <h2>Registro de productos</h2>
+
+            <form id="form-producto">
+                <label for="codigo">Código</label>
+                <input type="text" id="codigo" placeholder="Ej: P005">
+
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" placeholder="Ej: Arroz 1kg">
+
+                <label for="precio">Precio unitario ($)</label>
+                <input type="number" id="precio" min="0" step="0.01">
+
+                <label for="stock">Stock disponible</label>
+                <input type="number" id="stock" min="0" step="1">
+
+                <label for="categoria">Categoría</label>
+                <select id="categoria">
+                    <option value="">-- Elegir --</option>
+                    <option value="Almacén">Almacén</option>
+                    <option value="Bebidas">Bebidas</option>
+                    <option value="Limpieza">Limpieza</option>
+                    <option value="Lácteos">Lácteos</option>
+                    <option value="Otros">Otros</option>
+                </select>
+
+                <button type="submit" id="btn-guardar-producto">Guardar producto</button>
+            </form>
+
+            <p id="mensaje-producto" class="mensaje"></p>
+
+            <h3>Productos disponibles</h3>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Categoría</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-productos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCION 2: CARRITO -->
+        <section id="seccion-carrito">
+            <h2>Carrito de compras</h2>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Cantidad</th>
+                            <th>Subtotal</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-carrito"></tbody>
+                </table>
+            </div>
+            <p id="mensaje-carrito" class="mensaje"></p>
+            <p class="total-rapido">Total en tiempo real: <strong id="total-rapido">$0,00</strong></p>
+            <button type="button" id="btn-vaciar" class="btn-secundario">Vaciar carrito</button>
+        </section>
+
+        <!-- SECCION 3: DESCUENTOS Y TOTALES -->
+        <section id="seccion-totales">
+            <h2>Descuentos y totales</h2>
+
+            <form id="form-venta" action="procesar.php" method="POST" target="_blank">
+                <label for="cliente">Nombre del cliente</label>
+                <input type="text" id="cliente" name="cliente" placeholder="Ej: Juan Pérez">
+
+                <label for="pago">Forma de pago</label>
+                <select id="pago" name="pago">
+                    <option value="contado">Contado (10% de descuento)</option>
+                    <option value="tarjeta">Tarjeta</option>
+                    <option value="transferencia">Transferencia</option>
+                </select>
+
+                <label class="check">
+                    <input type="checkbox" id="frecuente" name="frecuente" value="si">
+                    Cliente frecuente (5% de descuento)
+                </label>
+
+                <!-- Campos ocultos que se mandan al PHP -->
+                <input type="hidden" id="campo-subtotal" name="subtotal">
+                <input type="hidden" id="campo-descuento" name="porcentaje_descuento">
+                <input type="hidden" id="campo-productos" name="productos">
+
+                <div class="resumen">
+                    <p>Subtotal: <span id="res-subtotal">$0,00</span></p>
+                    <p>Descuento (<span id="res-porcentaje">0</span>%): <span id="res-descuento">$0,00</span></p>
+                    <p>IVA (21%): <span id="res-iva">$0,00</span></p>
+                    <p class="total-final">TOTAL: <span id="res-total">$0,00</span></p>
+                    <p id="res-detalle-descuentos" class="detalle"></p>
+                </div>
+
+                <button type="submit" id="btn-finalizar">Finalizar venta</button>
+            </form>
+            <p id="mensaje-venta" class="mensaje"></p>
+        </section>
+
+        <!-- SECCION 4: TICKET -->
+        <section id="seccion-ticket">
+            <h2>Ticket de venta</h2>
+            <div id="ticket">
+                <p>Todavía no hay ninguna venta finalizada.</p>
+            </div>
+            <button type="button" id="btn-imprimir" class="btn-secundario">Imprimir ticket</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Desarrollado por: <strong>Tomas Rebelen</strong></p>
+        <p>Trabajo práctico - Web Dinamica - EEST - 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
